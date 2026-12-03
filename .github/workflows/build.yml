@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: "1.7.163"   # <-- ახალ ვერსიაზე მხოლოდ ეს ხაზი შეცვალე (zip-ის სახელი: televizia_android_app_v<VERSION>.zip)
+  VERSION: "1.7.164"   # <-- ახალ ვერსიაზე მხოლოდ ეს ხაზი შეცვალე (zip-ის სახელი: televizia_android_app_v<VERSION>.zip)
 
 jobs:
   build:
@@ -28,11 +28,11 @@ jobs:
       - name: Install Android SDK packages
         run: |
           yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;36.0.0" "platform-tools"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '9.6.0'
 
       - name: Build debug APK
         working-directory: TelevizaApp
